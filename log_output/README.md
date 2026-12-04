@@ -1,7 +1,9 @@
 # Log output app
 
-Deploy with:
+Deploy all manifests:
 
 ```bash
-kubectl apply -f manifests/deployment.yaml
+kubectl apply -f manifests
 ```
+
+Access via Ingress at `http://localhost:8081`.

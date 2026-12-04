@@ -18,3 +18,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 1.4](https://github.com/hblovo/KubernetesSubmissions/tree/1.4/todo_app) — The project, step 2 (Todo app)
 - [Exercise 1.5](https://github.com/hblovo/KubernetesSubmissions/tree/1.5/todo_app) — The project, step 3 (HTML response & port-forward)
 - [Exercise 1.6](https://github.com/hblovo/KubernetesSubmissions/tree/1.6/todo_app) — Services (NodePort for Todo app)
+- [Exercise 1.7](https://github.com/hblovo/KubernetesSubmissions/tree/1.7/log_output) — External access with Ingress (Log output)
