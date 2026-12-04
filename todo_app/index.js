@@ -41,11 +41,27 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <title>The Project — Todo App</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    img { display: block; width: 400px; max-width: 100%; border-radius: 8px; margin-bottom: 16px; }
+    form { display: flex; gap: 8px; margin-bottom: 16px; }
+    input[type="text"] { flex: 1; padding: 8px; }
+    button { padding: 8px 16px; cursor: pointer; }
+  </style>
 </head>
 <body>
   <h1>The Project App</h1>
-  <img src="/image" alt="Random cached picture" width="400" />
-  <p>DevOps with Kubernetes — Todo App running on port ${PORT}.</p>
+  <img src="/image" alt="Random cached picture" />
+  <form onsubmit="event.preventDefault();">
+    <input type="text" id="todo-input" maxlength="140" placeholder="Enter a todo (max 140 chars)" />
+    <button type="submit">Create todo</button>
+  </form>
+  <ul id="todo-list">
+    <li>Learn JavaScript</li>
+    <li>Learn React</li>
+    <li>Build a project</li>
+  </ul>
+  <p>DevOps with Kubernetes 2026</p>
 </body>
 </html>
 `;
