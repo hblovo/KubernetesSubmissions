@@ -3,13 +3,22 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const FILE_PATH = path.join('/usr/src/app/files', 'output.txt');
+const DIR = '/usr/src/app/files';
+const LOG_FILE = path.join(DIR, 'output.txt');
+const PONG_FILE = path.join(DIR, 'pongs.txt');
 
 const server = http.createServer((req, res) => {
   try {
-    const content = fs.readFileSync(FILE_PATH, 'utf8');
+    const logContent = fs.readFileSync(LOG_FILE, 'utf8').trim();
+    let pongs = '0';
+    try {
+      pongs = fs.readFileSync(PONG_FILE, 'utf8').trim() || '0';
+    } catch {
+      pongs = '0';
+    }
+
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end(content);
+    res.end(`${logContent}\nPing / Pongs: ${pongs}\n`);
   } catch (err) {
     res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Log file not ready yet\n');

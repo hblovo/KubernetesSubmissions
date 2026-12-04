@@ -13,21 +13,22 @@ spec:
         app: log-output
     spec:
       volumes:
-        - name: shared-logs
-          emptyDir: {}
+        - name: shared-files
+          persistentVolumeClaim:
+            claimName: shared-pvc
       containers:
         - name: log-output-writer
           image: hblovo66/log-output-writer:1.10
           volumeMounts:
-            - name: shared-logs
+            - name: shared-files
               mountPath: /usr/src/app/files
         - name: log-output-reader
-          image: hblovo66/log-output-reader:1.10
+          image: hblovo66/log-output-reader:1.11
           env:
             - name: PORT
               value: "3000"
           ports:
             - containerPort: 3000
           volumeMounts:
-            - name: shared-logs
+            - name: shared-files
               mountPath: /usr/src/app/files
