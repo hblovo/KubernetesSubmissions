@@ -22,3 +22,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 1.7](https://github.com/hblovo/KubernetesSubmissions/tree/1.7/log_output) — External access with Ingress (Log output)
 - [Exercise 1.8](https://github.com/hblovo/KubernetesSubmissions/tree/1.8/todo_app) — Project v0.5 (Ingress for Todo app)
 - [Exercise 1.9](https://github.com/hblovo/KubernetesSubmissions/tree/1.9/ping_pong) — More services (Ping-pong + shared Ingress)
+- [Exercise 1.10](https://github.com/hblovo/KubernetesSubmissions/tree/1.10/log_output) — Even more services (Multi-container Pod + `emptyDir`)
