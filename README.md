@@ -7,6 +7,7 @@ Course submissions for the University of Helsinki MOOC [DevOps with Kubernetes 2
 Each application lives in its own directory alongside its `Dockerfile`, source code, and Kubernetes `manifests/`:
 
 - `log_output/` — Log output application
+- `ping_pong/` — Ping-pong application
 - `todo_app/` — The project (Todo application)
 
 ## Exercises
@@ -19,3 +20,5 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 1.5](https://github.com/hblovo/KubernetesSubmissions/tree/1.5/todo_app) — The project, step 3 (HTML response & port-forward)
 - [Exercise 1.6](https://github.com/hblovo/KubernetesSubmissions/tree/1.6/todo_app) — Services (NodePort for Todo app)
 - [Exercise 1.7](https://github.com/hblovo/KubernetesSubmissions/tree/1.7/log_output) — External access with Ingress (Log output)
+- [Exercise 1.8](https://github.com/hblovo/KubernetesSubmissions/tree/1.8/todo_app) — Project v0.5 (Ingress for Todo app)
+- [Exercise 1.9](https://github.com/hblovo/KubernetesSubmissions/tree/1.9/ping_pong) — More services (Ping-pong + shared Ingress)
