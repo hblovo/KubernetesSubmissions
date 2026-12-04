@@ -14,3 +14,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 ### Chapter 2: Kubernetes basics
 - [Exercise 1.1](https://github.com/hblovo/KubernetesSubmissions/tree/1.1/log_output) — Getting started (Log output)
 - [Exercise 1.2](https://github.com/hblovo/KubernetesSubmissions/tree/1.2/todo_app) — The project, step 1 (Todo app)
+- [Exercise 1.3](https://github.com/hblovo/KubernetesSubmissions/tree/1.3/log_output) — Declarative approach (Log output)
