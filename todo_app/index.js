@@ -1,6 +1,40 @@
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 
 const PORT = process.env.PORT || 3000;
+const IMAGE_DIR = '/usr/src/app/files';
+const IMAGE_PATH = path.join(IMAGE_DIR, 'image.jpg');
+const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const IMAGE_URL = 'https://picsum.photos/1200';
+
+fs.mkdirSync(IMAGE_DIR, { recursive: true });
+
+let isFetching = false;
+
+const fetchAndSaveImage = async () => {
+  if (isFetching) return;
+  isFetching = true;
+  try {
+    console.log('Fetching a new image from Picsum...');
+    const res = await fetch(IMAGE_URL);
+    if (!res.ok) {
+      throw new Error(`Failed to fetch image: ${res.status}`);
+    }
+    const buffer = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(IMAGE_PATH, buffer);
+    console.log('New image saved to', IMAGE_PATH);
+  } catch (err) {
+    console.error('Error fetching image:', err.message);
+  } finally {
+    isFetching = false;
+  }
+};
+
+const isImageExpired = () => {
+  const stats = fs.statSync(IMAGE_PATH);
+  return Date.now() - stats.mtimeMs > CACHE_TTL_MS;
+};
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -10,12 +44,32 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
   <h1>The Project App</h1>
-  <p>DevOps with Kubernetes — Todo App is running on port ${PORT}.</p>
+  <img src="/image" alt="Random cached picture" width="400" />
+  <p>DevOps with Kubernetes — Todo App running on port ${PORT}.</p>
 </body>
 </html>
 `;
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
+  if (req.url === '/image') {
+    if (!fs.existsSync(IMAGE_PATH)) {
+      await fetchAndSaveImage();
+    } else if (isImageExpired()) {
+      // Serve the existing image one more time, then refresh in the background
+      fetchAndSaveImage();
+    }
+
+    if (!fs.existsSync(IMAGE_PATH)) {
+      res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Image not available yet\n');
+      return;
+    }
+
+    res.writeHead(200, { 'Content-Type': 'image/jpeg' });
+    fs.createReadStream(IMAGE_PATH).pipe(res);
+    return;
+  }
+
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
 });
