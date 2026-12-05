@@ -4,7 +4,9 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const LOG_FILE = path.join('/usr/src/app/files', 'output.txt');
+const CONFIG_FILE = path.join('/usr/src/app/config', 'information.txt');
 const PING_PONG_URL = process.env.PING_PONG_URL || 'http://ping-pong-svc:2345/pings';
+const MESSAGE = process.env.MESSAGE || '';
 
 const fetchPongCount = async () => {
   const res = await fetch(PING_PONG_URL);
@@ -16,11 +18,19 @@ const fetchPongCount = async () => {
 
 const server = http.createServer(async (req, res) => {
   try {
+    const fileContent = fs.readFileSync(CONFIG_FILE, 'utf8').trim();
     const logContent = fs.readFileSync(LOG_FILE, 'utf8').trim();
     const pongs = await fetchPongCount();
 
+    const output = [
+      `file content: ${fileContent}`,
+      `env variable: MESSAGE=${MESSAGE}`,
+      `${logContent}`,
+      `Ping / Pongs: ${pongs}`,
+    ].join('\n');
+
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end(`${logContent}\nPing / Pongs: ${pongs}\n`);
+    res.end(`${output}\n`);
   } catch (err) {
     console.error('Error handling request:', err.message);
     res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
