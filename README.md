@@ -31,3 +31,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 2.1](https://github.com/hblovo/KubernetesSubmissions/tree/2.1/log_output) — Connecting pods (HTTP communication via ClusterIP & CoreDNS)
 - [Exercise 2.2](https://github.com/hblovo/KubernetesSubmissions/tree/2.2/todo_app) — The project, step 8 (`todo-backend` REST API + Ingress routing)
 - [Exercise 2.3](https://github.com/hblovo/KubernetesSubmissions/tree/2.3/log_output) — Keep them separated (`exercises` namespace for Log output & Ping-pong)
+- [Exercise 2.4](https://github.com/hblovo/KubernetesSubmissions/tree/2.4/todo_app) — The project, step 9 (`project` namespace for Todo app & backend)
