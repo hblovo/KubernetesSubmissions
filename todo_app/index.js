@@ -52,16 +52,51 @@ const html = `<!DOCTYPE html>
 <body>
   <h1>The Project App</h1>
   <img src="/image" alt="Random cached picture" />
-  <form onsubmit="event.preventDefault();">
-    <input type="text" id="todo-input" maxlength="140" placeholder="Enter a todo (max 140 chars)" />
+  <form id="todo-form">
+    <input type="text" id="todo-input" maxlength="140" placeholder="Enter a todo (max 140 chars)" required />
     <button type="submit">Create todo</button>
   </form>
-  <ul id="todo-list">
-    <li>Learn JavaScript</li>
-    <li>Learn React</li>
-    <li>Build a project</li>
-  </ul>
+  <ul id="todo-list"></ul>
   <p>DevOps with Kubernetes 2026</p>
+  <script>
+    const listEl = document.getElementById('todo-list');
+    const formEl = document.getElementById('todo-form');
+    const inputEl = document.getElementById('todo-input');
+
+    const renderTodos = (todos) => {
+      listEl.innerHTML = '';
+      todos.forEach((todo) => {
+        const li = document.createElement('li');
+        li.textContent = todo.content;
+        listEl.appendChild(li);
+      });
+    };
+
+    const loadTodos = async () => {
+      const res = await fetch('/todos');
+      if (res.ok) {
+        const todos = await res.json();
+        renderTodos(todos);
+      }
+    };
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const content = inputEl.value.trim();
+      if (!content) return;
+      const res = await fetch('/todos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content }),
+      });
+      if (res.ok) {
+        inputEl.value = '';
+        await loadTodos();
+      }
+    });
+
+    loadTodos();
+  </script>
 </body>
 </html>
 `;

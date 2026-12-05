@@ -29,3 +29,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 
 ### Chapter 3: More building blocks
 - [Exercise 2.1](https://github.com/hblovo/KubernetesSubmissions/tree/2.1/log_output) — Connecting pods (HTTP communication via ClusterIP & CoreDNS)
+- [Exercise 2.2](https://github.com/hblovo/KubernetesSubmissions/tree/2.2/todo_app) — The project, step 8 (`todo-backend` REST API + Ingress routing)
