@@ -2,11 +2,22 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
-const IMAGE_DIR = '/usr/src/app/files';
-const IMAGE_PATH = path.join(IMAGE_DIR, 'image.jpg');
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
-const IMAGE_URL = 'https://picsum.photos/1200';
+const requireEnv = (name) => {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+};
+
+const PORT = Number(requireEnv('PORT'));
+const IMAGE_DIR = requireEnv('IMAGE_DIR');
+const IMAGE_FILENAME = requireEnv('IMAGE_FILENAME');
+const IMAGE_PATH = path.join(IMAGE_DIR, IMAGE_FILENAME);
+const CACHE_TTL_MS = Number(requireEnv('IMAGE_CACHE_TTL_MS'));
+const IMAGE_URL = requireEnv('IMAGE_URL');
+const BACKEND_API_PATH = requireEnv('BACKEND_API_PATH');
+const TODO_MAX_LENGTH = Number(requireEnv('TODO_MAX_LENGTH'));
 
 fs.mkdirSync(IMAGE_DIR, { recursive: true });
 
@@ -16,7 +27,7 @@ const fetchAndSaveImage = async () => {
   if (isFetching) return;
   isFetching = true;
   try {
-    console.log('Fetching a new image from Picsum...');
+    console.log('Fetching a new image from', IMAGE_URL);
     const res = await fetch(IMAGE_URL);
     if (!res.ok) {
       throw new Error(`Failed to fetch image: ${res.status}`);
@@ -53,12 +64,13 @@ const html = `<!DOCTYPE html>
   <h1>The Project App</h1>
   <img src="/image" alt="Random cached picture" />
   <form id="todo-form">
-    <input type="text" id="todo-input" maxlength="140" placeholder="Enter a todo (max 140 chars)" required />
+    <input type="text" id="todo-input" maxlength="${TODO_MAX_LENGTH}" placeholder="Enter a todo (max ${TODO_MAX_LENGTH} chars)" required />
     <button type="submit">Create todo</button>
   </form>
   <ul id="todo-list"></ul>
   <p>DevOps with Kubernetes 2026</p>
   <script>
+    const BACKEND_API_PATH = ${JSON.stringify(BACKEND_API_PATH)};
     const listEl = document.getElementById('todo-list');
     const formEl = document.getElementById('todo-form');
     const inputEl = document.getElementById('todo-input');
@@ -73,7 +85,7 @@ const html = `<!DOCTYPE html>
     };
 
     const loadTodos = async () => {
-      const res = await fetch('/todos');
+      const res = await fetch(BACKEND_API_PATH);
       if (res.ok) {
         const todos = await res.json();
         renderTodos(todos);
@@ -84,7 +96,7 @@ const html = `<!DOCTYPE html>
       e.preventDefault();
       const content = inputEl.value.trim();
       if (!content) return;
-      const res = await fetch('/todos', {
+      const res = await fetch(BACKEND_API_PATH, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content }),
@@ -106,7 +118,6 @@ const server = http.createServer(async (req, res) => {
     if (!fs.existsSync(IMAGE_PATH)) {
       await fetchAndSaveImage();
     } else if (isImageExpired()) {
-      // Serve the existing image one more time, then refresh in the background
       fetchAndSaveImage();
     }
 

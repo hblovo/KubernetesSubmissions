@@ -1,6 +1,15 @@
 const http = require('http');
 
-const PORT = process.env.PORT || 3001;
+const requireEnv = (name) => {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+};
+
+const PORT = Number(requireEnv('PORT'));
+const TODO_MAX_LENGTH = Number(requireEnv('TODO_MAX_LENGTH'));
 
 const todos = [
   { id: 1, content: 'Learn JavaScript' },
@@ -36,9 +45,9 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const content = typeof body.content === 'string' ? body.content.trim() : '';
 
-      if (!content || content.length > 140) {
+      if (!content || content.length > TODO_MAX_LENGTH) {
         res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: 'Todo content must be 1 to 140 characters' }));
+        res.end(JSON.stringify({ error: `Todo content must be 1 to ${TODO_MAX_LENGTH} characters` }));
         return;
       }
 
