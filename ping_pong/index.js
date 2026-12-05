@@ -37,6 +37,12 @@ const initDb = async (retries = 10) => {
 
 const server = http.createServer(async (req, res) => {
   try {
+    if (req.url === '/') {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('OK\n');
+      return;
+    }
+
     if (req.url === '/pingpong') {
       const result = await pool.query(
         'UPDATE pings SET count = count + 1 WHERE id = 1 RETURNING count;'
