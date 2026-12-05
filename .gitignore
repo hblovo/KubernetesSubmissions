@@ -6,6 +6,8 @@
 .env.*
 !.env.example
 *.kubeconfig
+**/secret.yaml
+key.txt
 
 # Node.js
 node_modules/
