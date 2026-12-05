@@ -35,3 +35,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 2.5](https://github.com/hblovo/KubernetesSubmissions/tree/2.5/log_output) — Documentation and ConfigMaps (ConfigMap env + file mount)
 - [Exercise 2.6](https://github.com/hblovo/KubernetesSubmissions/tree/2.6/todo_app) — The project, step 10 (Externalize all configs to ConfigMap & env)
 - [Exercise 2.7](https://github.com/hblovo/KubernetesSubmissions/tree/2.7/ping_pong) — Stateful applications (PostgreSQL StatefulSet + Headless Service + Secret)
+- [Exercise 2.8](https://github.com/hblovo/KubernetesSubmissions/tree/2.8/todo_app) — The project, step 11 (PostgreSQL StatefulSet for `todo-backend`)

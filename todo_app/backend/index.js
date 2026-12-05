@@ -1,4 +1,5 @@
 const http = require('http');
+const { Pool } = require('pg');
 
 const requireEnv = (name) => {
   const value = process.env[name];
@@ -11,11 +12,32 @@ const requireEnv = (name) => {
 const PORT = Number(requireEnv('PORT'));
 const TODO_MAX_LENGTH = Number(requireEnv('TODO_MAX_LENGTH'));
 
-const todos = [
-  { id: 1, content: 'Learn JavaScript' },
-  { id: 2, content: 'Learn Kubernetes' },
-];
-let nextId = 3;
+const pool = new Pool({
+  host: requireEnv('PGHOST'),
+  port: Number(requireEnv('PGPORT')),
+  user: requireEnv('PGUSER'),
+  password: requireEnv('PGPASSWORD'),
+  database: requireEnv('PGDATABASE'),
+});
+
+const initDb = async (retries = 10) => {
+  for (let i = 1; i <= retries; i += 1) {
+    try {
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS todos (
+          id SERIAL PRIMARY KEY,
+          content TEXT NOT NULL
+        );
+      `);
+      console.log('Todos database initialized successfully');
+      return;
+    } catch (err) {
+      console.error(`DB init attempt ${i}/${retries} failed: ${err.message}`);
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+  throw new Error('Could not connect to PostgreSQL after retries');
+};
 
 const readJsonBody = (req) =>
   new Promise((resolve, reject) => {
@@ -34,40 +56,59 @@ const readJsonBody = (req) =>
   });
 
 const server = http.createServer(async (req, res) => {
-  if (req.url === '/todos' && req.method === 'GET') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify(todos));
-    return;
-  }
+  try {
+    if (req.url === '/todos' && req.method === 'GET') {
+      const result = await pool.query('SELECT id, content FROM todos ORDER BY id ASC;');
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify(result.rows));
+      return;
+    }
 
-  if (req.url === '/todos' && req.method === 'POST') {
-    try {
-      const body = await readJsonBody(req);
+    if (req.url === '/todos' && req.method === 'POST') {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Invalid JSON body' }));
+        return;
+      }
+
       const content = typeof body.content === 'string' ? body.content.trim() : '';
-
       if (!content || content.length > TODO_MAX_LENGTH) {
         res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: `Todo content must be 1 to ${TODO_MAX_LENGTH} characters` }));
         return;
       }
 
-      const todo = { id: nextId++, content };
-      todos.push(todo);
+      const result = await pool.query(
+        'INSERT INTO todos (content) VALUES ($1) RETURNING id, content;',
+        [content]
+      );
+      const todo = result.rows[0];
       console.log('Created todo:', todo);
 
       res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(todo));
-    } catch {
-      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: 'Invalid JSON body' }));
+      return;
     }
-    return;
+
+    res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Not Found' }));
+  } catch (err) {
+    console.error('Database query error:', err.message);
+    res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Internal Server Error' }));
   }
-
-  res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify({ error: 'Not Found' }));
 });
 
-server.listen(PORT, () => {
-  console.log(`Todo backend started in port ${PORT}`);
-});
+initDb()
+  .then(() => {
+    server.listen(PORT, () => {
+      console.log(`Todo backend started in port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

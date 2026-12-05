@@ -10,3 +10,7 @@ data:
   IMAGE_CACHE_TTL_MS: "600000"
   BACKEND_API_PATH: "/todos"
   TODO_MAX_LENGTH: "140"
+  PGHOST: "postgres-svc"
+  PGPORT: "5432"
+  PGUSER: "postgres"
+  PGDATABASE: "postgres"

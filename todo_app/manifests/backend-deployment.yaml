@@ -15,12 +15,17 @@ spec:
     spec:
       containers:
         - name: todo-backend
-          image: hblovo66/todo-backend:2.6
+          image: hblovo66/todo-backend:2.8
           envFrom:
             - configMapRef:
                 name: todo-app-config
           env:
             - name: PORT
               value: "3001"
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
           ports:
             - containerPort: 3001
