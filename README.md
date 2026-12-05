@@ -38,3 +38,6 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 2.8](https://github.com/hblovo/KubernetesSubmissions/tree/2.8/todo_app) — The project, step 11 (PostgreSQL StatefulSet for `todo-backend`)
 - [Exercise 2.9](https://github.com/hblovo/KubernetesSubmissions/tree/2.9/todo_app) — The project, step 12 (Hourly Wikipedia Todo CronJob)
 - [Exercise 2.10](https://github.com/hblovo/KubernetesSubmissions/tree/2.10/todo_app) — The project, step 13 (Backend request logging + 140-char guard + Grafana/Loki)
+
+### Chapter 4: To the cloud
+- [Exercise 3.1](https://github.com/hblovo/KubernetesSubmissions/tree/3.1/ping_pong) — Pingpong GKE (`LoadBalancer` Service + multi-arch image on GKE)
