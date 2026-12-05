@@ -56,6 +56,8 @@ const readJsonBody = (req) =>
   });
 
 const server = http.createServer(async (req, res) => {
+  console.log(`[REQ] ${new Date().toISOString()} ${req.method} ${req.url}`);
+
   try {
     if (req.url === '/todos' && req.method === 'GET') {
       const result = await pool.query('SELECT id, content FROM todos ORDER BY id ASC;');
@@ -69,13 +71,19 @@ const server = http.createServer(async (req, res) => {
       try {
         body = await readJsonBody(req);
       } catch {
+        console.error('[REJECTED] POST /todos failed: Invalid JSON body');
         res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: 'Invalid JSON body' }));
         return;
       }
 
       const content = typeof body.content === 'string' ? body.content.trim() : '';
+      console.log(`[POST /todos] Received todo (length=${content.length}): "${content}"`);
+
       if (!content || content.length > TODO_MAX_LENGTH) {
+        console.error(
+          `[REJECTED] Todo blocked: length ${content.length} is invalid (must be 1..${TODO_MAX_LENGTH})`
+        );
         res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: `Todo content must be 1 to ${TODO_MAX_LENGTH} characters` }));
         return;
@@ -86,17 +94,18 @@ const server = http.createServer(async (req, res) => {
         [content]
       );
       const todo = result.rows[0];
-      console.log('Created todo:', todo);
+      console.log(`[CREATED] Todo id=${todo.id}: "${todo.content}"`);
 
       res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(todo));
       return;
     }
 
+    console.warn(`[404] Unknown route: ${req.method} ${req.url}`);
     res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ error: 'Not Found' }));
   } catch (err) {
-    console.error('Database query error:', err.message);
+    console.error('[ERROR] Database query error:', err.message);
     res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ error: 'Internal Server Error' }));
   }
