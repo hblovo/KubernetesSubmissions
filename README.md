@@ -26,3 +26,6 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 1.11](https://github.com/hblovo/KubernetesSubmissions/tree/1.11/log_output) — Persisting data (PV + PVC shared by Log output & Ping-pong)
 - [Exercise 1.12](https://github.com/hblovo/KubernetesSubmissions/tree/1.12/todo_app) — The project, step 6 (Cached Picsum image with PV + PVC)
 - [Exercise 1.13](https://github.com/hblovo/KubernetesSubmissions/tree/1.13/todo_app) — The project, step 7 (Todo UI with 140-char limit & hardcoded list)
+
+### Chapter 3: More building blocks
+- [Exercise 2.1](https://github.com/hblovo/KubernetesSubmissions/tree/2.1/log_output) — Connecting pods (HTTP communication via ClusterIP & CoreDNS)
