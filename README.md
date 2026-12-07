@@ -45,3 +45,6 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 3.3](https://github.com/hblovo/KubernetesSubmissions/tree/3.3/todo_app) — The project, step 14 (GitHub Actions CI/CD + Artifact Registry + Kustomize to GKE)
 - [Exercise 3.4](https://github.com/hblovo/KubernetesSubmissions/tree/3.4/.github/workflows) — Deploy to branch-specific preview namespaces
 - [Exercise 3.5](https://github.com/hblovo/KubernetesSubmissions/tree/3.5/.github/workflows) — Automatically delete preview namespace on branch deletion
+- [Exercise 3.6](https://github.com/hblovo/KubernetesSubmissions/tree/3.6/todo_app) — DBaaS vs DIY comparison (`DBaaS_vs_DIY.md`)
+- [Exercise 3.7](https://github.com/hblovo/KubernetesSubmissions/tree/3.7/todo_app) — Daily PostgreSQL backup CronJob to Google Cloud Storage
+- [Exercise 3.8](https://github.com/hblovo/KubernetesSubmissions/tree/3.8/todo_app) — Resource `requests`/`limits` and `HorizontalPodAutoscaler` (HPA)
