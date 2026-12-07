@@ -12,6 +12,8 @@ resources:
   - manifests/backend-deployment.yaml
   - manifests/backend-service.yaml
   - manifests/cronjob.yaml
+  - manifests/backup-cronjob.yaml
+  - manifests/hpa.yaml
   - manifests/ingress.yaml
 
 images:
@@ -24,3 +26,6 @@ images:
   - name: TODO_CRONJOB_IMAGE
     newName: hblovo66/todo-cronjob
     newTag: "2.9"
+  - name: TODO_BACKUP_IMAGE
+    newName: hblovo66/todo-backup
+    newTag: "3.7"
