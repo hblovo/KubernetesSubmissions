@@ -42,6 +42,9 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 ### Chapter 4: To the cloud
 - [Exercise 3.1](https://github.com/hblovo/KubernetesSubmissions/tree/3.1/ping_pong) — Pingpong GKE (`LoadBalancer` Service + multi-arch image on GKE)
 - [Exercise 3.2](https://github.com/hblovo/KubernetesSubmissions/tree/3.2/log_output) — Back to Ingress (GKE L7 Ingress + `NodePort` Services + `/` health check)
+- [Exercise 3.3](https://github.com/hblovo/KubernetesSubmissions/tree/3.3/log_output) — Gateway API (`Gateway` + `HTTPRoute` replacing Ingress)
+- [Exercise 3.4](https://github.com/hblovo/KubernetesSubmissions/tree/3.4/log_output) — Gateway API URLRewrite (`ReplacePrefixMatch` path rewriting)
+- [Exercise 3.5](https://github.com/hblovo/KubernetesSubmissions/tree/3.5/todo_app) — The project, step 14 (Deploy Todo project with Kustomize)
 - [Exercise 3.6](https://github.com/hblovo/KubernetesSubmissions/tree/3.6/todo_app) — The project, step 15 (GitHub Actions CI/CD + Artifact Registry + Kustomize to GKE)
 - [Exercise 3.7](https://github.com/hblovo/KubernetesSubmissions/tree/3.7/.github/workflows) — The project, step 16 (Branch-specific preview namespaces, `main` → `project`)
 - [Exercise 3.8](https://github.com/hblovo/KubernetesSubmissions/tree/3.8/.github/workflows) — The project, step 17 (Delete preview namespace on branch deletion)
