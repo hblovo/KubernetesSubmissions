@@ -114,6 +114,12 @@ const html = `<!DOCTYPE html>
 `;
 
 const server = http.createServer(async (req, res) => {
+  if (req.url === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('OK\n');
+    return;
+  }
+
   if (req.url === '/image') {
     if (!fs.existsSync(IMAGE_PATH)) {
       await fetchAndSaveImage();
