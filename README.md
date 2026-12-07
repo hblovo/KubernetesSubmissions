@@ -56,5 +56,8 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 ### Chapter 5: GitOps and friends
 - [Exercise 4.1](https://github.com/hblovo/KubernetesSubmissions/tree/4.1/log_output) — Readiness Probe (`/healthz` for Log output & Ping-pong)
 - [Exercise 4.2](https://github.com/hblovo/KubernetesSubmissions/tree/4.2/todo_app) — The project, step 21 (Readiness & Liveness Probes for Todo app & backend)
-- [Exercise 4.3](https://github.com/hblovo/KubernetesSubmissions/tree/4.3) — Prometheus PromQL query (`count(kube_pod_info{namespace="prometheus", created_by_kind="StatefulSet"})`)
+- [Exercise 4.3](https://github.com/hblovo/KubernetesSubmissions/tree/4.3)
+
+  `count(kube_pod_info{namespace="prometheus", created_by_kind="StatefulSet"})`
+
 - [Exercise 4.4](https://github.com/hblovo/KubernetesSubmissions/tree/4.4/todo_app) — Your canary (Argo Rollouts `Rollout` + Prometheus `AnalysisTemplate`)
