@@ -59,6 +59,12 @@ const server = http.createServer(async (req, res) => {
   console.log(`[REQ] ${new Date().toISOString()} ${req.method} ${req.url}`);
 
   try {
+    if (req.url === '/' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('OK\n');
+      return;
+    }
+
     if (req.url === '/todos' && req.method === 'GET') {
       const result = await pool.query('SELECT id, content FROM todos ORDER BY id ASC;');
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

@@ -19,7 +19,7 @@ spec:
             claimName: todo-app-pvc
       containers:
         - name: todo-app
-          image: hblovo66/todo-app:2.6
+          image: TODO_APP_IMAGE
           envFrom:
             - configMapRef:
                 name: todo-app-config

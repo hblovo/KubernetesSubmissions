@@ -13,7 +13,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: wiki-todo-creator
-              image: hblovo66/todo-cronjob:2.9
+              image: TODO_CRONJOB_IMAGE
               env:
                 - name: WIKI_RANDOM_URL
                   value: "https://en.wikipedia.org/wiki/Special:Random"
