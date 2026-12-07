@@ -8,6 +8,7 @@
 *.kubeconfig
 **/secret.yaml
 key.txt
+key.json
 
 # Node.js
 node_modules/

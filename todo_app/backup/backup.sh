@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [ -n "${GOOGLE_APPLICATION_CREDENTIALS:-}" ] && [ -f "$GOOGLE_APPLICATION_CREDENTIALS" ]; then
+  gcloud auth activate-service-account --key-file="$GOOGLE_APPLICATION_CREDENTIALS"
+fi
+
 TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
 BACKUP_FILE="/tmp/todos-backup-${TIMESTAMP}.sql.gz"
 
