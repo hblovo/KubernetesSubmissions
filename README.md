@@ -48,6 +48,7 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 3.9](https://github.com/hblovo/KubernetesSubmissions/tree/3.9/todo_app) — DBaaS vs DIY comparison (`DBaaS_vs_DIY.md`)
 - [Exercise 3.10](https://github.com/hblovo/KubernetesSubmissions/tree/3.10/todo_app) — The project, step 18 (Daily PostgreSQL backup CronJob to Google Cloud Storage)
 - [Exercise 3.11](https://github.com/hblovo/KubernetesSubmissions/tree/3.11/todo_app) — Resource `requests`/`limits` and `HorizontalPodAutoscaler` (HPA)
+- [Exercise 3.12](https://github.com/hblovo/KubernetesSubmissions/tree/3.12/todo_app) — The project, step 20 (GKE Cloud Logging screenshot)
 
 ### Chapter 5: GitOps and friends
 - [Exercise 4.1](https://github.com/hblovo/KubernetesSubmissions/tree/4.1/log_output) — Readiness Probe (`/healthz` for Log output & Ping-pong)

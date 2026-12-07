@@ -40,3 +40,9 @@ Below is a pros/cons comparison between using a managed **Database-as-a-Service 
 
 - **DIY (`StatefulSet`)** is great for learning, low-budget side projects, and ephemeral branch preview environments (where deleting the Namespace cleanly tears down the temporary database).
 - **DBaaS (Cloud SQL / RDS)** is strongly preferred for production workloads with business-critical data, because the engineering time saved on HA, patching, backups, and PITR far outweighs the extra cloud fee.
+
+---
+
+## Exercise 3.12: GKE Cloud Logging (Todo Creation Logs)
+
+![GKE Cloud Logging screenshot showing todo creation](./gke-logs-3.12.jpg)
