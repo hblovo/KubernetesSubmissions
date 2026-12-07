@@ -2,8 +2,6 @@ name: Build and Deploy Todo App to GKE
 
 on:
   push:
-    branches:
-      - main
     paths:
       - 'todo_app/**'
       - '.github/workflows/deploy-todo.yaml'
@@ -24,6 +22,19 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Determine target Kubernetes namespace from branch
+        id: ns
+        run: |
+          BRANCH="${{ github.ref_name }}"
+          if [ "$BRANCH" = "main" ]; then
+            NS="project"
+          else
+            # Kubernetes namespace names must be lowercase alphanumeric or '-'
+            NS=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-63)
+          fi
+          echo "namespace=${NS}" >> "$GITHUB_OUTPUT"
+          echo "Target namespace: ${NS}"
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
@@ -56,16 +67,20 @@ jobs:
           cluster_name: ${{ env.GKE_CLUSTER }}
           location: ${{ env.GKE_ZONE }}
 
-      - name: Deploy with Kustomize
+      - name: Deploy to branch namespace with Kustomize
         working-directory: ./todo_app
         run: |
           REGISTRY="${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.GAR_REPO }}"
           TAG="${{ github.sha }}"
+          NS="${{ steps.ns.outputs.namespace }}"
 
+          kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -
+
+          kustomize edit set namespace "$NS"
           kustomize edit set image "TODO_APP_IMAGE=${REGISTRY}/todo-app:${TAG}"
           kustomize edit set image "TODO_BACKEND_IMAGE=${REGISTRY}/todo-backend:${TAG}"
           kustomize edit set image "TODO_CRONJOB_IMAGE=${REGISTRY}/todo-cronjob:${TAG}"
 
           kubectl apply -k .
-          kubectl rollout status deployment/todo-app-dep -n project --timeout=180s
-          kubectl rollout status deployment/todo-backend-dep -n project --timeout=180s
+          kubectl rollout status deployment/todo-app-dep -n "$NS" --timeout=180s
+          kubectl rollout status deployment/todo-backend-dep -n "$NS" --timeout=180s

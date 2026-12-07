@@ -43,3 +43,5 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 3.1](https://github.com/hblovo/KubernetesSubmissions/tree/3.1/ping_pong) — Pingpong GKE (`LoadBalancer` Service + multi-arch image on GKE)
 - [Exercise 3.2](https://github.com/hblovo/KubernetesSubmissions/tree/3.2/log_output) — Back to Ingress (GKE L7 Ingress + `NodePort` Services + `/` health check)
 - [Exercise 3.3](https://github.com/hblovo/KubernetesSubmissions/tree/3.3/todo_app) — The project, step 14 (GitHub Actions CI/CD + Artifact Registry + Kustomize to GKE)
+- [Exercise 3.4](https://github.com/hblovo/KubernetesSubmissions/tree/3.4/.github/workflows) — Deploy to branch-specific preview namespaces
+- [Exercise 3.5](https://github.com/hblovo/KubernetesSubmissions/tree/3.5/.github/workflows) — Automatically delete preview namespace on branch deletion
