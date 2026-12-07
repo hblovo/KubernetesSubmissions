@@ -62,3 +62,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 
 - [Exercise 4.4](https://github.com/hblovo/KubernetesSubmissions/tree/4.4/todo_app) — Your canary (Argo Rollouts `Rollout` + Prometheus `AnalysisTemplate`)
 - [Exercise 4.5](https://github.com/hblovo/KubernetesSubmissions/tree/4.5/todo_app) — Mark todos as done
+- [Exercise 4.6](https://github.com/hblovo/KubernetesSubmissions/tree/4.6/todo_app) — NATS notifications with six queue subscribers

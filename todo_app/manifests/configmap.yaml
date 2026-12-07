@@ -14,3 +14,4 @@ data:
   PGPORT: "5432"
   PGUSER: "postgres"
   PGDATABASE: "postgres"
+  NATS_URL: "nats://nats:4222"

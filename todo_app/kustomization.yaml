@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: project
 
 resources:
+  - manifests/messaging.yaml
   - manifests/configmap.yaml
   - manifests/persistentvolumeclaim.yaml
   - manifests/postgres.yaml
@@ -29,3 +30,6 @@ images:
   - name: TODO_BACKUP_IMAGE
     newName: hblovo66/todo-backup
     newTag: "3.7"
+  - name: BROADCASTER_IMAGE
+    newName: hblovo66/broadcaster
+    newTag: "4.6"

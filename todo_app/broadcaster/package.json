@@ -1,0 +1,1 @@
+{"name":"todo-broadcaster","private":true,"dependencies":{"nats":"2.29.3"}}

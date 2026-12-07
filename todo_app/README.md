@@ -46,3 +46,6 @@ Below is a pros/cons comparison between using a managed **Database-as-a-Service 
 ## Exercise 3.12: GKE Cloud Logging (Todo Creation Logs)
 
 ![GKE Cloud Logging screenshot showing todo creation](./gke-logs-3.12.jpg)
+
+## Notifications
+Set WEBHOOK_URL in the broadcaster-secret Secret in the target namespace to enable generic HTTP notifications. Without it, subscribers print messages locally. Deploy via the GitHub workflow to build and select matching images.

@@ -56,6 +56,17 @@ const readJsonBody = (req) =>
     req.on('error', reject);
   });
 
+const { connect, JSONCodec } = require('nats');
+const codec = JSONCodec();
+let nc;
+function publish(subject, todo) {
+  try {
+    nc.publish(subject, codec.encode(todo));
+  } catch (err) {
+    console.error('Notification failed:', err.message);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   console.log(`[REQ] ${new Date().toISOString()} ${req.method} ${req.url}`);
 
@@ -89,6 +100,7 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(404);
         return res.end('Todo not found');
       }
+      publish('todo.updated', result.rows[0]);
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify(result.rows[0]));
     }
@@ -128,6 +140,7 @@ const server = http.createServer(async (req, res) => {
         [content]
       );
       const todo = result.rows[0];
+      publish('todo.created', todo);
       console.log(`[CREATED] Todo id=${todo.id}: "${todo.content}"`);
 
       res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -146,7 +159,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 initDb()
-  .then(() => {
+  .then(async () => {
+    nc = await connect({ servers: requireEnv('NATS_URL'), maxReconnectAttempts: -1 });
     server.listen(PORT, () => {
       console.log(`Todo backend started in port ${PORT}`);
     });
