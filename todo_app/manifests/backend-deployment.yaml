@@ -29,3 +29,10 @@ spec:
                   key: POSTGRES_PASSWORD
           ports:
             - containerPort: 3001
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "150m"
+              memory: "128Mi"

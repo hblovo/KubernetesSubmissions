@@ -44,6 +44,13 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
   volumeClaimTemplates:
     - metadata:
         name: data

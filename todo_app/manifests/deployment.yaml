@@ -28,6 +28,13 @@ spec:
               value: "3000"
           ports:
             - containerPort: 3000
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "150m"
+              memory: "128Mi"
           volumeMounts:
             - name: todo-image-storage
               mountPath: /usr/src/app/files
