@@ -42,9 +42,13 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 ### Chapter 4: To the cloud
 - [Exercise 3.1](https://github.com/hblovo/KubernetesSubmissions/tree/3.1/ping_pong) — Pingpong GKE (`LoadBalancer` Service + multi-arch image on GKE)
 - [Exercise 3.2](https://github.com/hblovo/KubernetesSubmissions/tree/3.2/log_output) — Back to Ingress (GKE L7 Ingress + `NodePort` Services + `/` health check)
-- [Exercise 3.3](https://github.com/hblovo/KubernetesSubmissions/tree/3.3/todo_app) — The project, step 14 (GitHub Actions CI/CD + Artifact Registry + Kustomize to GKE)
-- [Exercise 3.4](https://github.com/hblovo/KubernetesSubmissions/tree/3.4/.github/workflows) — Deploy to branch-specific preview namespaces
-- [Exercise 3.5](https://github.com/hblovo/KubernetesSubmissions/tree/3.5/.github/workflows) — Automatically delete preview namespace on branch deletion
-- [Exercise 3.6](https://github.com/hblovo/KubernetesSubmissions/tree/3.6/todo_app) — DBaaS vs DIY comparison (`DBaaS_vs_DIY.md`)
-- [Exercise 3.7](https://github.com/hblovo/KubernetesSubmissions/tree/3.7/todo_app) — Daily PostgreSQL backup CronJob to Google Cloud Storage
-- [Exercise 3.8](https://github.com/hblovo/KubernetesSubmissions/tree/3.8/todo_app) — Resource `requests`/`limits` and `HorizontalPodAutoscaler` (HPA)
+- [Exercise 3.6](https://github.com/hblovo/KubernetesSubmissions/tree/3.6/todo_app) — The project, step 15 (GitHub Actions CI/CD + Artifact Registry + Kustomize to GKE)
+- [Exercise 3.7](https://github.com/hblovo/KubernetesSubmissions/tree/3.7/.github/workflows) — The project, step 16 (Branch-specific preview namespaces, `main` → `project`)
+- [Exercise 3.8](https://github.com/hblovo/KubernetesSubmissions/tree/3.8/.github/workflows) — The project, step 17 (Delete preview namespace on branch deletion)
+- [Exercise 3.9](https://github.com/hblovo/KubernetesSubmissions/tree/3.9/todo_app) — DBaaS vs DIY comparison (`DBaaS_vs_DIY.md`)
+- [Exercise 3.10](https://github.com/hblovo/KubernetesSubmissions/tree/3.10/todo_app) — The project, step 18 (Daily PostgreSQL backup CronJob to Google Cloud Storage)
+- [Exercise 3.11](https://github.com/hblovo/KubernetesSubmissions/tree/3.11/todo_app) — Resource `requests`/`limits` and `HorizontalPodAutoscaler` (HPA)
+
+### Chapter 5: GitOps and friends
+- [Exercise 4.1](https://github.com/hblovo/KubernetesSubmissions/tree/4.1/log_output) — Readiness Probe (`/healthz` for Log output & Ping-pong)
+- [Exercise 4.2](https://github.com/hblovo/KubernetesSubmissions/tree/4.2/todo_app) — Project v1.7 (Readiness & Liveness Probes for Todo app & backend)
