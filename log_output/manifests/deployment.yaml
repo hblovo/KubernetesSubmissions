@@ -29,7 +29,13 @@ spec:
             - name: shared-logs
               mountPath: /usr/src/app/files
         - name: log-output-reader
-          image: hblovo66/log-output-reader:3.2
+          image: hblovo66/log-output-reader:4.1
+          readinessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            httpGet:
+              path: /healthz
+              port: 3000
           env:
             - name: PORT
               value: "3000"

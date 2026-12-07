@@ -17,6 +17,19 @@ const fetchPongCount = async () => {
 };
 
 const server = http.createServer(async (req, res) => {
+  if (req.url === '/healthz') {
+    try {
+      await fetchPongCount();
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('OK\n');
+    } catch (err) {
+      console.error('Readiness check failed:', err.message);
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Ready\n');
+    }
+    return;
+  }
+
   try {
     const fileContent = fs.readFileSync(CONFIG_FILE, 'utf8').trim();
     const logContent = fs.readFileSync(LOG_FILE, 'utf8').trim();
