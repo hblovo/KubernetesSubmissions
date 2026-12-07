@@ -80,6 +80,28 @@ const html = `<!DOCTYPE html>
       todos.forEach((todo) => {
         const li = document.createElement('li');
         li.textContent = todo.content;
+        if (todo.done) {
+          li.style.textDecoration = 'line-through';
+        } else {
+          const button = document.createElement('button');
+          button.textContent = 'Done';
+          button.onclick = async () => {
+            button.disabled = true;
+            try {
+              const res = await fetch(BACKEND_API_PATH + '/' + todo.id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ done: true })
+              });
+              if (!res.ok) throw new Error('Update failed');
+              await loadTodos();
+            } catch {
+              button.disabled = false;
+              alert('Could not update todo. Please retry.');
+            }
+          };
+          li.append(' ', button);
+        }
         listEl.appendChild(li);
       });
     };

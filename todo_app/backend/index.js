@@ -29,6 +29,7 @@ const initDb = async (retries = 10) => {
           content TEXT NOT NULL
         );
       `);
+      await pool.query('ALTER TABLE todos ADD COLUMN IF NOT EXISTS done BOOLEAN NOT NULL DEFAULT FALSE');
       console.log('Todos database initialized successfully');
       return;
     } catch (err) {
@@ -72,8 +73,28 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    const update = req.url.match(/^[/]todos[/]([0-9]+)$/);
+    if (update && req.method === 'PUT') {
+      const id = Number(update[1]);
+      const body = await readJsonBody(req).catch(() => null);
+      if (typeof body?.done !== 'boolean' || id > 2147483647) {
+        res.writeHead(400);
+        return res.end('Invalid todo update');
+      }
+      const result = await pool.query(
+        'UPDATE todos SET done = $1 WHERE id = $2 RETURNING id, content, done',
+        [body.done, id]
+      );
+      if (!result.rowCount) {
+        res.writeHead(404);
+        return res.end('Todo not found');
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify(result.rows[0]));
+    }
+
     if (req.url === '/todos' && req.method === 'GET') {
-      const result = await pool.query('SELECT id, content FROM todos ORDER BY id ASC;');
+      const result = await pool.query('SELECT id, content, done FROM todos ORDER BY id ASC;');
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(result.rows));
       return;
@@ -103,7 +124,7 @@ const server = http.createServer(async (req, res) => {
       }
 
       const result = await pool.query(
-        'INSERT INTO todos (content) VALUES ($1) RETURNING id, content;',
+        'INSERT INTO todos (content) VALUES ($1) RETURNING id, content, done;',
         [content]
       );
       const todo = result.rows[0];
