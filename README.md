@@ -66,3 +66,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 4.7](https://github.com/hblovo/KubernetesSubmissions/tree/4.7/log_output) — Baby steps to GitOps (ArgoCD + Kustomize + Pull-based sync for Log output)
 - [Exercise 4.8](https://github.com/hblovo/KubernetesSubmissions/tree/4.8/argocd) — Todo GitOps
 - [Exercise 4.9](https://github.com/hblovo/KubernetesSubmissions/tree/4.9/todo_app) — Staging and production
+- [Exercise 4.10](https://github.com/hblovo/KubernetesSubmissions/tree/4.10/todo_app) — [Separate configuration repository](https://github.com/hblovo/KubernetesConfig)

@@ -1,12 +1,6 @@
 # Todo app
 
-Deploy with Kustomize:
-
-```bash
-kubectl apply -k .
-```
-
----
+[GitOps configuration](https://github.com/hblovo/KubernetesConfig) lives in a separate private repository. Set CONFIG_REPO_TOKEN to a credential with Contents read/write on that repository only. Main publishes staging. Tags promote the tagged source to production using GHCR digests. Re-run the workflow on the original ref to retry a failed configuration push.
 
 ## Exercise 3.9: DBaaS vs. DIY (Self-Hosted PostgreSQL on Kubernetes)
 

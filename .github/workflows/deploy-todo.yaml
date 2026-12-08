@@ -7,7 +7,7 @@ on:
 env:
   TARGET: ${{ github.ref_type == 'tag' && 'production' || 'staging' }}
 permissions:
-  contents: write
+  contents: read
   packages: write
 concurrency:
   group: todo-${{ github.ref_type }}
@@ -40,23 +40,15 @@ jobs:
           done
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          ref: main
+          repository: hblovo/KubernetesConfig
+          token: ${{ secrets.CONFIG_REPO_TOKEN }}
+          ref: ${{ github.ref_type == 'tag' && 'production' || 'main' }}
           path: config
       - name: Update desired images
         working-directory: config
         run: |
           set -euo pipefail
-          if [ "$TARGET" = production ]; then
-            if git ls-remote --exit-code origin refs/heads/production; then
-              git fetch origin production
-              git switch -c production FETCH_HEAD
-            else
-              git switch -c production
-            fi
-            git restore --source="$GITHUB_SHA" --staged --worktree todo_app/base todo_app/production
-          fi
-          cd "todo_app/$TARGET"
+          cd "$TARGET"
           while read -r name digest; do
             sed -i "/newName: .*\/$name$/,+1c\    newName: ghcr.io/hblovo/$name\n    digest: $digest" kustomization.yaml
             grep -Fq "$digest" kustomization.yaml
