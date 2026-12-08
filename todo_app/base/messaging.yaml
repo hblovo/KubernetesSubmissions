@@ -46,4 +46,4 @@ spec:
                 configMapKeyRef: {name: todo-app-config, key: NATS_URL}
             - name: WEBHOOK_URL
               valueFrom:
-                secretKeyRef: {name: broadcaster-secret, key: WEBHOOK_URL, optional: true}
+                secretKeyRef: {name: broadcaster-secret, key: WEBHOOK_URL}
