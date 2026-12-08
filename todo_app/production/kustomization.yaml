@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: production
+resources:
+  - ../base
+  - backup-cronjob.yaml
+
+images:
+  - name: TODO_APP_IMAGE
+    newName: ghcr.io/hblovo/todo-app
+    digest: sha256:8eb824b8966c3808919b104b0a395f6ac8a98453c7c124075f01c87b3ec02e83
+  - name: TODO_BACKEND_IMAGE
+    newName: ghcr.io/hblovo/todo-backend
+    digest: sha256:f79d56e24eb5309207690ff9e13e33cc9ac09096dd8479fab25643ef7eada8a9
+  - name: TODO_CRONJOB_IMAGE
+    newName: ghcr.io/hblovo/todo-cronjob
+    digest: sha256:24d8be0e391221f3843d1be826c26ef759b7440b272f89a790c69ec2f65929ee
+  - name: TODO_BACKUP_IMAGE
+    newName: ghcr.io/hblovo/todo-backup
+    digest: sha256:dbf4dcbeb1ed8c1d2ec35243e174aba9e94f8f50e64928f5c8485663ab725cb6
+  - name: BROADCASTER_IMAGE
+    newName: ghcr.io/hblovo/broadcaster
+    digest: sha256:201c12f70552d1364cd1c2add100d1c1c57bc5534971c707bc880ed2371518c5
