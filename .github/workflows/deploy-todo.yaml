@@ -40,14 +40,21 @@ jobs:
           done
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_type == 'tag' && github.sha || 'main' }}
+          fetch-depth: 0
+          ref: main
           path: config
       - name: Update desired images
         working-directory: config
         run: |
           set -euo pipefail
           if [ "$TARGET" = production ]; then
-            git switch -C production
+            if git ls-remote --exit-code origin refs/heads/production; then
+              git fetch origin production
+              git switch -c production FETCH_HEAD
+            else
+              git switch -c production
+            fi
+            git restore --source="$GITHUB_SHA" --staged --worktree todo_app/base todo_app/production
           fi
           cd "todo_app/$TARGET"
           while read -r name digest; do
@@ -60,9 +67,4 @@ jobs:
           git add kustomization.yaml
           git diff --cached --quiet && exit 0
           git commit -m "Deploy Todo $GITHUB_SHA"
-          if [ "$TARGET" = production ]; then
-            git fetch origin production || exit 1
-            git push --force-with-lease=refs/heads/production:$(git rev-parse FETCH_HEAD) origin HEAD:production
-          else
-            git push
-          fi
+          git push origin HEAD
