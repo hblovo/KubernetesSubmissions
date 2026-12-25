@@ -1,0 +1,9 @@
+# Reference snippet for Kiali ConfigMap (`istio-system/kiali`) Prometheus wiring.
+# When using Istio's bundled `samples/addons/prometheus.yaml`, Kiali connects to
+# `http://prometheus.istio-system:9090` automatically.
+# When using a separate Prometheus installed in the `monitoring` namespace via Helm,
+# set `external_services.prometheus.url` explicitly as shown below:
+external_services:
+  prometheus:
+    enabled: true
+    url: http://prom-prometheus-server.monitoring:80

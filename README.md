@@ -10,6 +10,9 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - `ping_pong/` — Ping-pong application
 - `todo_app/` — The project (Todo application)
 - `dummysite/` — DummySite CRD & custom controller (Exercise 5.1)
+- `istio_sample/` — Istio Ambient Mode Bookinfo, Waypoint, Prometheus & Kiali setup (Exercise 5.2)
+- `greeter/` — Greeter service v1 & v2 for Istio Service Mesh (Exercise 5.3)
+- `wikipedia_sidecar/` — Wikipedia Nginx app with Init & Sidecar containers (Exercise 5.4)
 
 ## Exercises
 
@@ -65,9 +68,12 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 4.5](https://github.com/hblovo/KubernetesSubmissions/tree/4.5/todo_app) — Mark todos as done
 - [Exercise 4.6](https://github.com/hblovo/KubernetesSubmissions/tree/4.6/todo_app) — NATS notifications with six queue subscribers
 - [Exercise 4.7](https://github.com/hblovo/KubernetesSubmissions/tree/4.7/log_output) — Baby steps to GitOps (ArgoCD + Kustomize + Pull-based sync for Log output)
-
-### Chapter 6: Under the hood
-- [Exercise 5.1](https://github.com/hblovo/KubernetesSubmissions/tree/5.1/dummysite) — DIY CRD & Controller (`DummySite` mirroring `website_url` via `nginx:alpine`)
 - [Exercise 4.8](https://github.com/hblovo/KubernetesSubmissions/tree/4.8/argocd) — Todo GitOps
 - [Exercise 4.9](https://github.com/hblovo/KubernetesSubmissions/tree/4.9/todo_app) — Staging and production
 - [Exercise 4.10](https://github.com/hblovo/KubernetesSubmissions/tree/4.10/todo_app) — [Separate configuration repository](https://github.com/hblovo/KubernetesConfig)
+
+### Chapter 6: Under the hood
+- [Exercise 5.1](https://github.com/hblovo/KubernetesSubmissions/tree/5.1/dummysite) — DIY CRD & Controller (`DummySite` mirroring `website_url` via `nginx:alpine`)
+- [Exercise 5.2](https://github.com/hblovo/KubernetesSubmissions/tree/5.2/istio_sample) — Getting started with Istio service mesh (Ambient Mode, Bookinfo, Waypoint, Prometheus & Kiali)
+- [Exercise 5.3](https://github.com/hblovo/KubernetesSubmissions/tree/5.3/greeter) — Log app, the Service Mesh Edition (Istio Ambient Mode 75/25 `greeter` split)
+- [Exercise 5.4](https://github.com/hblovo/KubernetesSubmissions/tree/5.4/wikipedia_sidecar) — Wikipedia with init and sidecar containers (`emptyDir` + `nginx:alpine`)
