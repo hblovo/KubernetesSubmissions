@@ -17,4 +17,4 @@ images:
     newTag: "3.2"
   - name: LOG_OUTPUT_READER_IMAGE
     newName: hblovo66/log-output-reader
-    newTag: "4.1"
+    newTag: "5.3"
