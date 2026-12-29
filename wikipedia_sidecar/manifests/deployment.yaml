@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wikipedia-sidecar-dep
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wikipedia-sidecar
+  template:
+    metadata:
+      labels:
+        app: wikipedia-sidecar
+    spec:
+      volumes:
+        - name: www-data
+          emptyDir: {}
+      initContainers:
+        - name: wiki-init
+          image: curlimages/curl:8.11.1
+          command:
+            - /bin/sh
+            - -c
+            - |
+              curl -sSL -A "DWKWikiApp/1.0" \
+                https://en.wikipedia.org/wiki/Kubernetes \
+                -o /www/index.html
+          volumeMounts:
+            - name: www-data
+              mountPath: /www
+        - name: wiki-sidecar
+          image: curlimages/curl:8.11.1
+          restartPolicy: Always
+          command:
+            - /bin/sh
+            - -c
+            - |
+              while true; do
+                RAND=$(od -An -N2 -tu2 /dev/urandom | tr -d ' ')
+                SLEEP_SEC=$((300 + RAND % 601))
+                echo "Sleeping ${SLEEP_SEC}s before fetching next random Wikipedia page..."
+                sleep "${SLEEP_SEC}"
+                curl -sSL -A "DWKWikiApp/1.0" \
+                  https://en.wikipedia.org/wiki/Special:Random \
+                  -o /www/index.html.tmp && mv /www/index.html.tmp /www/index.html
+                echo "Updated /www/index.html with a random Wikipedia page."
+              done
+          volumeMounts:
+            - name: www-data
+              mountPath: /www
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: www-data
+              mountPath: /usr/share/nginx/html
