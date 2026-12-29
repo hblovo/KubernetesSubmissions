@@ -77,4 +77,6 @@ kubectl apply -f manifests/reviews-httproute.yaml
    - `productpage-v1 -> reviews-v3`: `0` (0%)
 3. **Kiali Traffic Graph**:
    - Opened via `istioctl dashboard kiali` (`http://localhost:20001/kiali`).
-   - Verified full `default` namespace graph (`bookinfo-gateway-istio` → `productpage` → `details` / `reviews` v1 & v2 → `ratings`, routed through `waypoint` with mTLS security badges).
+   - Verified full `default` namespace graph (`bookinfo-gateway-istio` → `productpage` → `details` / `reviews` v1 & v2 → `ratings`, routed through `waypoint` with mTLS security badges and ~90/10 split).
+
+![Kiali Bookinfo Ambient Mesh Traffic Graph](kiali-bookinfo.png)
