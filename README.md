@@ -79,3 +79,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 5.4](https://github.com/hblovo/KubernetesSubmissions/tree/5.4/wikipedia_sidecar) — Wikipedia with init and sidecar containers (`emptyDir` + `nginx:alpine`)
 - [Exercise 5.5](https://github.com/hblovo/KubernetesSubmissions/tree/5.5/platform) — Compare Rancher and OpenShift
 - [Exercise 5.6](https://github.com/hblovo/KubernetesSubmissions/tree/5.6/knative/hello) — Test Knative autoscaling and traffic splitting
+- [Exercise 5.7](https://github.com/hblovo/KubernetesSubmissions/tree/5.7/knative/pingpong) — Run Ping-pong on Knative Serving
