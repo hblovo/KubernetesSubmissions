@@ -1,6 +1,6 @@
 # 5.8 · My CNCF Landscape
 
-Selected logos from the [interactive CNCF Landscape](https://landscape.cncf.io/), regrouped for readability. Blue circles mark direct use and orange circles mark dependencies.
+Annotated [full CNCF Landscape](https://landscape.cncf.io/docs/landscape.png). Blue circles mark direct use and orange circles mark dependencies.
 
 ![Circled project logos](usage.png)
 
