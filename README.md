@@ -77,3 +77,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 5.2](https://github.com/hblovo/KubernetesSubmissions/tree/5.2/istio_sample) — Getting started with Istio service mesh (Ambient Mode, Bookinfo, Waypoint, Prometheus & Kiali)
 - [Exercise 5.3](https://github.com/hblovo/KubernetesSubmissions/tree/5.3/greeter) — Log app, the Service Mesh Edition (Istio Ambient Mode 75/25 `greeter` split)
 - [Exercise 5.4](https://github.com/hblovo/KubernetesSubmissions/tree/5.4/wikipedia_sidecar) — Wikipedia with init and sidecar containers (`emptyDir` + `nginx:alpine`)
+- [Exercise 5.5](https://github.com/hblovo/KubernetesSubmissions/tree/5.5/platform) — Compare Rancher and OpenShift
