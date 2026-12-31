@@ -13,8 +13,8 @@ resources:
 
 images:
   - name: LOG_OUTPUT_WRITER_IMAGE
-    newName: hblovo66/log-output-writer
-    newTag: "3.2"
+    newName: ghcr.io/hblovo/log-output-writer
+    newTag: "2edcd195b3049e87e4595e0f4137fa19ddc6039a"
   - name: LOG_OUTPUT_READER_IMAGE
-    newName: hblovo66/log-output-reader
-    newTag: "5.3"
+    newName: ghcr.io/hblovo/log-output-reader
+    newTag: "2edcd195b3049e87e4595e0f4137fa19ddc6039a"
