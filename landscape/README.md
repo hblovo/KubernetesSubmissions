@@ -4,28 +4,32 @@ Annotated [full CNCF Landscape](https://landscape.cncf.io/docs/landscape.png). B
 
 ![Circled project logos](usage.png)
 
-| Direct use | Where |
-|---|---|
-| Kubernetes | Deployments, Services and namespaces in the course labs |
-| Helm | Installed monitoring components |
-| Knative | Hello revisions and serverless Ping-pong in 5.6–5.7 |
-| Istio | Ambient mesh and weighted Greeter routing in 5.2–5.3 |
-| Kiali | Bookinfo traffic graph in 5.2 |
-| Prometheus | Counted StatefulSet pods with PromQL in 4.3 |
-| Grafana | Viewed monitoring dashboards and logs |
-| PostgreSQL | Stored the Ping-pong counter and Todo records |
-| NATS | Delivered Todo events to the broadcaster |
-| NGINX | Served the Wikipedia page in 5.4 |
-| GitHub Actions | Built Todo images and updated the GitOps repository |
-| Docker Hub | Hosted course images referenced by manifests |
-| GKE | Google Cloud deployments in Chapter 4 |
-| Argo | Configured Rollouts analysis in 4.4 and Argo CD applications in 4.7–4.10 |
-| Docker | Built the local images and ran k3d nodes |
-| Grafana Loki | Todo backend log queries in 2.10 |
+## Direct use (blue)
 
-| Indirect use | Dependency |
-|---|---|
-| containerd | K3s runs workload containers through this runtime |
-| Flannel | K3s default pod networking in the Knative lab |
-| CoreDNS | K3s resolves service names such as postgres-svc |
-| Envoy | Kourier uses Envoy to route requests to Knative revisions |
+1. I used Docker to build application images and run k3d nodes.
+2. I used Docker Hub to store and distribute course images.
+3. I used Kubernetes to deploy applications and manage services throughout the course.
+4. I used Google Kubernetes Engine (GKE) to deploy applications on Google Cloud in part 3.
+5. I used Helm to install Prometheus.
+6. I used Prometheus to count pods created by StatefulSets in exercise 4.3.
+7. I used Grafana to view monitoring dashboards.
+8. I used Grafana Loki to query Todo backend logs in exercise 2.10.
+9. I used PostgreSQL to store the Ping-pong counter and Todo records.
+10. I used NATS to send events from the Todo backend to the broadcaster.
+11. I used NGINX to serve Wikipedia content in exercise 5.4.
+12. I used GitHub Actions to build images and update the GitOps configuration repository.
+13. I configured Argo Rollouts for canary deployments and wrote Argo CD application manifests for GitOps.
+14. I used Istio to split traffic between two Greeter versions in exercise 5.3.
+15. I used Kiali to visualize traffic between Bookinfo services in exercise 5.2.
+16. I used Knative for autoscaling, traffic splitting and serverless Ping-pong in exercises 5.6 and 5.7.
+
+## Indirect use (orange)
+
+17. I indirectly used containerd through the K3s container runtime.
+18. I indirectly used Flannel for pod networking in the K3s lab.
+19. I indirectly used CoreDNS when Log Output resolved the Ping-pong service name.
+20. I indirectly used Envoy through Kourier, which routed requests to Knative revisions.
+
+## AI use
+
+ChatGPT and Codex helped identify and classify these tools, annotate the full CNCF image and draft this list. See the [course-wide disclosure](../README.md#ai-use-disclosure).

@@ -2,6 +2,12 @@
 
 Course submissions for the University of Helsinki MOOC [DevOps with Kubernetes 2026](https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026) (`TKT21027`).
 
+## AI use disclosure
+
+I used ChatGPT and Codex to translate exercise instructions, explain Kubernetes concepts, review my work and troubleshoot errors. Codex also wrote and edited code, Kubernetes manifests, deployment scripts and GitHub Actions workflows, ran local tests and published commits and releases to GitHub.
+
+For exercise 5.5, AI drafted a platform comparison and helped revise my English. For 5.6 and 5.7, Codex set up the local Knative cluster and tested scaling, traffic splitting and Ping-pong. For [5.8](landscape/README.md), AI helped classify the tools, marked the CNCF diagram and drafted the usage descriptions.
+
 ## Structure
 
 Each application lives in its own directory alongside its `Dockerfile`, source code, and Kubernetes `manifests/`:
@@ -80,4 +86,4 @@ Each application lives in its own directory alongside its `Dockerfile`, source c
 - [Exercise 5.5](https://github.com/hblovo/KubernetesSubmissions/tree/5.5/platform) — Compare Rancher and OpenShift
 - [Exercise 5.6](https://github.com/hblovo/KubernetesSubmissions/tree/5.6/knative/hello) — Test Knative autoscaling and traffic splitting
 - [Exercise 5.7](https://github.com/hblovo/KubernetesSubmissions/tree/5.7/knative/pingpong) — Run Ping-pong on Knative Serving
-- [Exercise 5.8](https://github.com/hblovo/KubernetesSubmissions/tree/5.8/landscape) — Map direct and indirect CNCF dependencies
+- [Exercise 5.8](landscape/README.md) — Map direct and indirect CNCF dependencies
